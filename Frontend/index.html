@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Financeiro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-page" id="authPage">
+    <section class="auth-card">
+      <div class="brand"><span class="brand-icon">₿</span><span>Meu Financeiro</span></div>
+      <div id="loginPanel">
+        <h1>Bem-vindo de volta!</h1>
+        <p class="muted">Entre na sua conta para acompanhar suas finanças.</p>
+        <form id="loginForm">
+          <label for="loginEmail">E-mail</label>
+          <input id="loginEmail" type="email" placeholder="seu@email.com" required>
+          <label for="loginPassword">Senha</label>
+          <input id="loginPassword" type="password" placeholder="Sua senha" required>
+          <button class="primary full" type="submit">Entrar</button>
+        </form>
+        <p class="switch">Ainda não tem conta? <button class="text-button" id="showRegister" type="button">Cadastre-se</button></p>
+      </div>
+      <div id="registerPanel" class="hidden">
+        <h1>Crie sua conta</h1>
+        <p class="muted">Cadastre-se para começar a organizar seu dinheiro.</p>
+        <form id="registerForm">
+          <label for="registerName">Nome</label>
+          <input id="registerName" type="text" placeholder="Seu nome" minlength="2" required>
+          <label for="registerEmail">E-mail</label>
+          <input id="registerEmail" type="email" placeholder="seu@email.com" required>
+          <label for="registerPassword">Senha</label>
+          <input id="registerPassword" type="password" placeholder="Mínimo de 8 caracteres" minlength="8" required>
+          <button class="primary full" type="submit">Criar conta</button>
+        </form>
+        <p class="switch">Já tem uma conta? <button class="text-button" id="showLogin" type="button">Fazer login</button></p>
+      </div>
+      <p id="authMessage" class="message" role="status"></p>
+    </section>
+  </main>
+
+  <div id="appPage" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">₿</span><span>Meu Financeiro</span></div>
+      <nav>
+        <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a class="nav-link" href="#transactions">⇄ <span>Movimentações</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-mini"><div class="avatar" id="avatarLetter">U</div><div><strong id="sidebarName">Usuário</strong><small>Minha conta</small></div></div>
+        <button id="logoutButton" class="logout">↪ Sair da conta</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div><p class="eyebrow">VISÃO GERAL</p><h1>Dashboard</h1></div>
+        <div class="welcome">Olá, <strong id="welcomeName">usuário</strong> 👋</div>
+      </header>
+
+      <section id="dashboard" class="section">
+        <div class="summary-grid">
+          <article class="summary-card balance-card">
+            <div class="card-top"><span>Saldo atual</span><span class="card-icon">R$</span></div>
+            <h2 id="balanceValue">R$ 0,00</h2>
+            <p>Entradas menos saídas</p>
+          </article>
+          <article class="summary-card">
+            <div class="card-top"><span>Total de entradas</span><span class="card-icon green">↗</span></div>
+            <h2 id="incomeValue" class="green-text">R$ 0,00</h2>
+            <p>Todo o dinheiro recebido</p>
+          </article>
+          <article class="summary-card">
+            <div class="card-top"><span>Total de saídas</span><span class="card-icon red">↘</span></div>
+            <h2 id="expenseValue" class="red-text">R$ 0,00</h2>
+            <p>Todo o dinheiro gasto</p>
+          </article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h2>Adicionar movimentação</h2><p class="muted">Registre uma entrada ou uma saída.</p></div>
+          </div>
+          <form id="transactionForm" class="transaction-form">
+            <div class="field"><label for="description">Descrição</label><input id="description" placeholder="Ex.: Salário, mercado..." required></div>
+            <div class="field"><label for="amount">Valor (R$)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required></div>
+            <div class="field"><label for="type">Tipo</label><select id="type"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div>
+            <div class="field"><label for="date">Data</label><input id="date" type="date" required></div>
+            <div class="field"><label for="category">Categoria</label><input id="category" placeholder="Ex.: Trabalho"></div>
+            <button class="primary add-button" type="submit">+ Adicionar</button>
+          </form>
+          <p id="transactionMessage" class="message" role="status"></p>
+        </section>
+
+        <section id="transactions" class="panel">
+          <div class="panel-heading list-heading">
+            <div><h2>Movimentações recentes</h2><p class="muted">Suas últimas entradas e saídas.</p></div>
+            <button id="refreshButton" class="secondary" type="button">Atualizar</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Tipo</th><th>Valor</th><th>Ação</th></tr></thead>
+              <tbody id="transactionList"><tr><td colspan="6" class="empty">Nenhuma movimentação cadastrada.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+      <footer>Meu Financeiro · Controle suas finanças com simplicidade.</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

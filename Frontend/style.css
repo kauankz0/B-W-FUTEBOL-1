@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{font-family:'DM Sans',Arial,sans-serif;color:#171717;background:#f5f6f8;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.auth-page{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#101010,#303030)}
+.auth-card{background:#fff;width:min(100%,430px);padding:38px;border-radius:20px;box-shadow:0 24px 80px #0004}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px;margin-bottom:34px}
+.brand-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:#171717;color:#fff;font-size:20px}
+h1,h2,p{margin-top:0}
+.auth-card h1{font-size:28px;margin-bottom:8px}
+.muted{color:#858585;font-size:14px;line-height:1.5}
+form label,.field label{display:block;font-size:13px;font-weight:700;margin:17px 0 7px}
+input,select{width:100%;padding:13px 14px;border:1px solid #dedede;border-radius:9px;background:#fff;outline:none;color:#171717}
+input:focus,select:focus{border-color:#222;box-shadow:0 0 0 3px #0000000d}
+.primary{border:0;border-radius:9px;background:#171717;color:#fff;padding:13px 18px;font-weight:700;transition:.2s}
+.primary:hover{background:#383838;transform:translateY(-1px)}
+.full{width:100%;margin-top:24px}
+.switch{text-align:center;font-size:13px;color:#777;margin:22px 0 0}
+.text-button{border:0;background:none;color:#111;font-weight:800;padding:0}
+.message{font-size:13px;min-height:18px;margin:12px 0 0;color:#b42318}
+.message.success{color:#16834b}
+.app{min-height:100vh}
+.sidebar{width:250px;background:#151515;color:white;position:fixed;inset:0 auto 0 0;padding:28px 20px;display:flex;flex-direction:column}
+.sidebar .brand{margin-bottom:50px}
+.sidebar .brand-icon{background:#fff;color:#111}
+.sidebar nav{display:grid;gap:8px}
+.nav-link{color:#aaa;text-decoration:none;padding:13px 14px;border-radius:9px;display:flex;gap:13px;align-items:center;font-size:14px}
+.nav-link.active,.nav-link:hover{background:#303030;color:white}
+.sidebar-bottom{margin-top:auto}
+.user-mini{display:flex;align-items:center;gap:11px;padding:14px 4px;border-top:1px solid #383838}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#eee;color:#111;font-weight:800}
+.user-mini strong,.user-mini small{display:block}
+.user-mini strong{font-size:13px}.user-mini small{color:#999;font-size:11px;margin-top:3px}
+.logout{background:none;border:0;color:#ccc;padding:12px 4px;font-size:13px}
+.content{margin-left:250px;padding:36px clamp(20px,4vw,58px);max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.topbar h1{font-size:30px;margin:4px 0 0;letter-spacing:-1px}
+.eyebrow{font-size:10px;letter-spacing:1.5px;color:#999;font-weight:800;margin:0}
+.welcome{font-size:14px;color:#777}
+.welcome strong{color:#222}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.summary-card,.panel{background:#fff;border:1px solid #ececec;border-radius:14px;padding:22px}
+.summary-card{min-height:145px}
+.card-top{display:flex;justify-content:space-between;align-items:center;color:#777;font-size:13px}
+.card-icon{width:32px;height:32px;border-radius:9px;background:#f1f1f1;display:grid;place-items:center;font-weight:800;color:#333}
+.card-icon.green{background:#e9f8ef;color:#16834b}.card-icon.red{background:#fff0ef;color:#c43e36}
+.summary-card h2{font-size:27px;margin:17px 0 5px;letter-spacing:-.7px}
+.summary-card p{font-size:11px;color:#999;margin:0}
+.balance-card{background:#171717;color:white;border-color:#171717}
+.balance-card .card-top,.balance-card p{color:#bbb}
+.balance-card .card-icon{background:#333;color:#fff}
+.green-text{color:#16834b}.red-text{color:#c43e36}
+.panel{margin-bottom:22px}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.panel-heading h2{font-size:17px;margin:0 0 5px}
+.panel-heading p{margin:0}
+.transaction-form{display:grid;grid-template-columns:2fr 1fr 1fr 1.1fr 1.2fr auto;gap:12px;align-items:end}
+.transaction-form .field label{margin-top:0}
+.transaction-form input,.transaction-form select{padding:11px 10px;font-size:13px}
+.add-button{padding:12px 15px;white-space:nowrap}
+.secondary{background:#fff;border:1px solid #ddd;border-radius:8px;padding:9px 13px;font-size:12px;font-weight:700}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th{text-align:left;color:#999;font-size:11px;font-weight:700;padding:12px 10px;border-bottom:1px solid #eee}
+td{padding:14px 10px;border-bottom:1px solid #f1f1f1;font-size:12px;color:#555}
+td:first-child{font-weight:700;color:#222}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.pill.entrada{background:#e9f8ef;color:#16834b}.pill.saida{background:#fff0ef;color:#c43e36}
+.amount.entrada{color:#16834b;font-weight:800}.amount.saida{color:#c43e36;font-weight:800}
+.delete-button{border:0;background:#fff0ef;color:#b42318;border-radius:6px;padding:6px 9px;font-size:11px}
+.empty{text-align:center;color:#999;padding:28px}
+footer{text-align:center;color:#aaa;font-size:11px;padding:15px}
+@media(max-width:1100px){.transaction-form{grid-template-columns:repeat(3,1fr)}.add-button{height:42px}}
+@media(max-width:760px){.sidebar{position:static;width:auto;padding:16px 18px;flex-direction:row;align-items:center;justify-content:space-between}.sidebar .brand{margin:0;font-size:16px}.sidebar nav{display:flex}.nav-link{padding:9px}.nav-link span{display:none}.sidebar-bottom{margin:0}.user-mini{display:none}.logout{padding:8px}.content{margin:0;padding:25px 16px}.topbar{align-items:flex-start;gap:10px}.welcome{font-size:12px}.summary-grid{grid-template-columns:1fr;gap:12px}.summary-card{min-height:120px}.transaction-form{grid-template-columns:1fr 1fr}.transaction-form .field:first-child{grid-column:span 2}.add-button{grid-column:span 2}.auth-card{padding:28px 22px}}
+@media(max-width:420px){.transaction-form{grid-template-columns:1fr}.transaction-form .field:first-child,.add-button{grid-column:auto}.topbar h1{font-size:25px}}
